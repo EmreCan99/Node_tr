@@ -4,7 +4,7 @@ const activeNavClasses = "data-[page=true]:border-b-1 data-[page=true]:border-[#
 
 export default function Navbar(props) {
     return (
-        <header className=" p-2 grid grid-cols-[1fr_auto_1fr] items-center justify-center]
+        <header className=" p-2 px-4 grid grid-cols-[1fr_auto_1fr] items-center justify-center]
                         bg-[#faf6ef] drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-b-[0.5px] border-b-[#e1ddd7]">
             <div />
             <nav data-element="navbar">
@@ -31,7 +31,14 @@ export default function Navbar(props) {
                     </li>
                 </ul>
             </nav>
-            <LanguageSelector setLanguageSelect={props.setLanguageSelect} languageSelect={props.languageSelect} />
+            <section className="justify-self-end flex align-center gap-2">
+                <button onClick={""} className=" w-6 hover:bg-amber-50">
+                    <img src="../../public/user.svg" alt="" />
+                </button>
+                <LanguageSelector setLanguageSelect={props.setLanguageSelect} languageSelect={props.languageSelect} />
+            </section>
+
         </header>
     )
 }
+

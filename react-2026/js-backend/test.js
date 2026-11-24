@@ -1,5 +1,5 @@
 // test.js for the ai API call
-
+// node --env-file=.env test.js
 
 
 const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
