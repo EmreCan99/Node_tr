@@ -1,0 +1,32 @@
+export const demoAccounts = [
+  {
+    company: 'Anadolu Market Zinciri',
+    sector: 'Perakende',
+    email: 'mudur@anadolumarket.com',
+    password: 'demo123',
+    name: 'Elif Yıldız',
+    role: 'Güvenlik Müdürü',
+    initials: 'EY',
+    hitap: "Hanım",
+  },
+  {
+    company: 'Marmara Lojistik A.Ş.',
+    sector: 'Lojistik',
+    email: 'operasyon@marmaralojistik.com',
+    password: 'demo123',
+    name: 'Murat Demir',
+    role: 'Operasyon Direktörü',
+    initials: 'MD',
+    hitap: "Bey",
+  },
+  {
+    company: 'Ege Tekstil San. Tic.',
+    sector: 'Üretim',
+    email: 'ik@egetekstil.com',
+    password: 'demo123',
+    name: 'Zeynep Kaya',
+    role: 'İdari İşler Müdürü',
+    initials: 'ZK',
+    hitap: "Hanım",
+  },
+]
