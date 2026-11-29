@@ -17,7 +17,7 @@ export default function App() {
 
   // Giriş yapılmamışsa sadece giriş ekranını göster
   if (!user) {
-    return <LoginPage onLogin={setUser} />
+    return <LoginPage2 onLogin={setUser} />
   }
 
   function handleLogout() {
