@@ -50,7 +50,7 @@ export default function AssistantPanel({ open, onOpenChange }) {
             <Sparkles className="size-4 text-primary" />
             Güvenlik Asistanı
           </SheetTitle>
-          <SheetDescription>Demo: yanıtlar önceden hazırlanmıştır.</SheetDescription>
+          <SheetDescription>deneme: yanıtlar önceden hazırlanmıştır.</SheetDescription>
         </SheetHeader>
 
         <div className="flex-1 space-y-3 overflow-y-auto p-4">

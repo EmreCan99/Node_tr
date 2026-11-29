@@ -11,9 +11,9 @@ export default function PlaceholderPage({ title, description }) {
           <div className="mb-4 rounded-full bg-muted p-4">
             <Hammer className="size-6 text-muted-foreground" />
           </div>
-          <p className="font-medium">Bu modül yapım aşamasında</p>
+          <p className="font-medium">Bu sayfa yapım aşamasında</p>
           <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-            Sıradaki adımlarda bu sayfanın içeriğini birlikte oluşturacağız.
+            Kullanım amacına göre yeni sayfalar eklenecektir.
           </p>
         </CardContent>
       </Card>

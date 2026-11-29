@@ -9,12 +9,12 @@ const replies = [
   },
   {
     keywords: ['sözleşme', 'fatura'],
-    text: 'Sözleşmenizin bitişine yaklaşık 4 ay kaldı. Yenileme görüşmesi için Sözleşme modülünden talep oluşturabilirsiniz.',
+    text: 'Sözleşmenizin bitişine yaklaşık 4 ay kaldı. Yenileme görüşmesi için Sözleşme sayfasından talep oluşturabilirsiniz.',
   },
 ]
 
 const fallback =
-  'Bu bir demo asistanıdır. Gerçek yapay zekâ entegrasyonu daha sonra eklenecek. Şimdilik "cihaz", "olay" veya "sözleşme" yazmayı deneyebilirsiniz.'
+  'Bu bir deneme asistanıdır. Tanıtım amaçlıdır. Gerçek yapay zekâ entegrasyonu daha sonra eklenecektir. Şimdilik "cihaz", "olay" veya "sözleşme" yazmayı deneyebilirsiniz.'
 
 export async function sendMessage(text) {
   // Gerçek bir API çağrısını taklit etmek için yapay gecikme

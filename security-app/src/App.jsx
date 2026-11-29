@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import LoginPage from '@/pages/LoginPage'
+import LoginPage2 from '@/pages/LoginPage2'
 import OverviewPage from '@/pages/OverviewPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import Sidebar from '@/components/Sidebar'

@@ -67,7 +67,7 @@ export default function LoginPage({ onLogin }) {
         </div>
 
         <p className="text-xs text-slate-400">
-          © 2026 Küresel Güvenlik · Demo sürümü
+          © 2026 Küresel Güvenlik · Deneme sürümü - Tanıtım Amaçlıdır
         </p>
       </div>
 
@@ -117,7 +117,7 @@ export default function LoginPage({ onLogin }) {
           {/* Demo hesapları */}
           <div className="mt-8 rounded-lg border border-dashed bg-card p-4">
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Demo hesapları (tıklayınca doldurur)
+              Örnek hesaplar (tıklayınca doldurur)
             </p>
             <div className="mt-3 space-y-2">
               {demoAccounts.map((account) => (
