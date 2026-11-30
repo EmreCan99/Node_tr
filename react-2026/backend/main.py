@@ -15,7 +15,7 @@ app.add_middleware(
 )
 
 
-@app.get("/")
+@app.get("/api/")
 def welcome():
    return {
         "message": "Doğru geldin"
