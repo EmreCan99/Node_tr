@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { clsx } from "clsx";
 import { User } from 'lucide-react';
 
@@ -45,7 +45,7 @@ export default function SorguGame(props) {
         const isLetterCorrect = isLetterGuessed && currentWord.includes(letter)
         const isLetterWrong = isLetterGuessed && !currentWord.includes(letter)
 
-        
+
         console.log("guessesd: ", isLetterGuessed, " corect: ", isLetterCorrect, " wrong: ", isLetterWrong, " letter: ", letter)
 
         return (
@@ -66,6 +66,34 @@ export default function SorguGame(props) {
             </button>
         )
     });
+
+    // For keyboard event listener
+    useEffect(() => {
+        function handleKeyDown(event) {
+            // 1. Ignore shortcuts like Ctrl+R or Cmd+K, and ignore holding down a key
+            if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+
+            // 2. Ignore typing if an input or textarea is focused
+            const tag = document.activeElement?.tagName;
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+            // 3. Normalize using Turkish locale (crucial for I/ı and İ/i)
+            const key = event.key.toLocaleLowerCase("tr-TR");
+            const normalizedAlphabet = alphabetTR.toLocaleLowerCase("tr-TR");
+
+            // 4. Only trigger if it's in the Turkish alphabet and hasn't been guessed yet
+            if (normalizedAlphabet.includes(key) && !guessedLetters.includes(key)) {
+                handleKeyPressed(key);
+            }
+            if (key === p && event.ctrlKey) {
+                console.log("crtl L clicked")
+            }
+
+        }
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [guessedLetters, currentWord]);
 
 
     return (

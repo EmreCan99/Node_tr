@@ -35,6 +35,30 @@ function App() {
       })
   }, [])
 
+  // Keyboard Shortcuts
+useEffect(() => {
+  function handleGlobalShortcuts(event) {
+    // Check Ctrl (Windows/Linux) OR Cmd (macOS), and ensure Alt/Shift aren't also held
+    const isModifierPressed = event.ctrlKey || event.metaKey;
+
+    if (isModifierPressed && !event.altKey && event.key.toLowerCase() === "k") {
+      // Prevent the browser's built-in shortcut (e.g., focusing the address/search bar)
+      event.preventDefault();
+      console.log("k pressed")
+    }
+
+    if (isModifierPressed && !event.altKey && event.key.toLowerCase() === "p") {
+      // Prevent the browser's built-in shortcut (e.g., focusing the address/search bar)
+      event.preventDefault();
+      setWhichPage("Puzzles");
+    }
+
+
+  }
+
+  window.addEventListener("keydown", handleGlobalShortcuts);
+  return () => window.removeEventListener("keydown", handleGlobalShortcuts);
+}, []);
 
 
 
