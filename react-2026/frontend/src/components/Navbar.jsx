@@ -13,9 +13,9 @@ export default function Navbar(props) {
                         bg-nav drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-b-[0.5px] border-b-[#e1ddd7]">
             <div />
             <nav >
-                <ul className="mx-6 flex justify-center flex-wrap gap-6 text-nav-font">
+                <ul className="mx-6 flex justify-center flex-wrap gap-6 text-nav-link">
                     <li /* landing */ className={clsx("pb-0.5 transition-colors",
-                        props.whichPage === "Landing" && "border-b border-secondary text-secondary"
+                        props.whichPage === "Landing" && "border-b border-nav-link-active text-nav-link-active"
                     )} >
 
                         <button type="button" onClick={() => props.setWhichPage("Landing")} >
@@ -23,7 +23,7 @@ export default function Navbar(props) {
                         </button>
                     </li>
                     <li /* discover */ className={clsx("pb-0.5 transition-colors",
-                        props.whichPage === "Discover" && "border-b border-secondary text-secondary"
+                        props.whichPage === "Discover" && "border-b border-nav-link-active text-nav-link-active"
                     )}>
 
                         <button type="button">
@@ -31,7 +31,7 @@ export default function Navbar(props) {
                         </button>
                     </li>
                     <li /* puzzles */ className={clsx("pb-0.5 transition-colors",
-                        props.whichPage === "Puzzles" && "border-b border-secondary text-secondary"
+                        props.whichPage === "Puzzles" && "border-b border-nav-link-active text-nav-link-active"
                     )}>
 
                         <button type="button" onClick={() => props.setWhichPage("Puzzles")}>
@@ -42,8 +42,8 @@ export default function Navbar(props) {
             </nav>
             {/* Right container */}
             <section className="justify-self-end flex align-center gap-2">
-                <button onClick={""} className=" w-6 hover:bg-amber-50">
-                    <img src="../../public/user.svg" alt="" />
+                <button /* user icon */ onClick={() => {}} className=" w-6 hover:bg-amber-50">
+                    <img src="/public/user.svg" alt="" />
                 </button>
                 <LanguageSelector setLanguageSelect={props.setLanguageSelect} languageSelect={props.languageSelect} />
             </section>

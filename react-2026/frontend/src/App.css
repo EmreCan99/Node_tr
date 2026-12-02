@@ -1,35 +1,101 @@
 @import "tailwindcss";
 
 
+@import "tailwindcss";
+
 @theme {
 
-  --color-primary: #faf6ee; /* main bg */
-  --color-secondary: #68000a; /* headers, active nav items */
-  --color-tertiary: ;
+  /* =========================================================
+     1. THE PALETTE (base colors)
+     Everything in section 2 points back to these.
+     ========================================================= */
 
-  /* Navigation bar */
-  --color-nav: #faf6ef;
-  --color-nav-font: #5B4A42;
+  /* --- Backgrounds: mostly white and warm white --- */
+  --color-page: #fdfbf7;        /* Whole-site background behind everything. Barely cream. */
+  --color-surface: #ffffff;     /* Anything that sits ON the page: cards, navbar, modals, dropdowns, inputs. */
+  --color-surface-soft: #f6f1ea; /* Quiet tinted areas: table stripes, hovered rows, code/example boxes, disabled fields. */
+
+  /* --- Text --- */
+  --color-ink: #2b2321;         /* Main text: paragraphs, headings, dictionary definitions. Warm near-black. */
+  --color-ink-soft: #7a6d66;    /* Secondary text: word types (noun, verb), hints, timestamps, placeholders. */
+  --color-ink-on-brand: #ffffff; /* Text on top of a brand-colored background (e.g. text inside a main button). */
+
+  /* --- Lines --- */
+  --color-line: #ece6dd;        /* Thin borders and dividers: navbar bottom edge, card outlines, input borders. */
+
+  /* --- Brand: the main identity color (a brighter, friendlier relative of your burgundy) --- */
+  --color-brand: #b4233c;       /* Main buttons (Search), active nav item, links, page titles, focus highlights. */
+  --color-brand-hover: #8f1a2f; /* Darker brand: hover/pressed state of main buttons and links. */
+  --color-brand-soft: #fbe8eb;  /* Very pale brand tint: selected items, badges, highlighted search match, active tab background. */
+
+  /* --- Accent: saffron/tea gold, used sparingly for warmth --- */
+  --color-accent: #f0a93a;      /* Small highlights: favorite star, streak counter, "new" badge, progress bar fill. */
+  --color-accent-soft: #fff3dc; /* Pale gold background: tips, word-of-the-day box, language selector background. */
+  --color-accent-ink: #8a5a00;  /* Dark gold text that is readable on accent-soft (e.g. language selector text). */
+
+  /* --- Fresh third color: sage green, balances the red/gold --- */
+  --color-fresh: #4f8a6e;       /* Success: correct quiz answer, "saved" message, completed puzzle. */
+  --color-fresh-soft: #e5f3ec;  /* Pale green background behind success messages and correct-answer cards. */
+
+  /* --- Warnings and errors --- */
+  --color-warning: #c77d0a;     /* "Careful" notices, e.g. word not found, almost out of attempts. */
+  --color-danger: #d1344a;      /* Errors and destructive actions: failed request, delete word list, wrong answer. */
+  --color-danger-soft: #fdecee; /* Pale red background behind error messages. */
 
 
-  --color-card: ;
-  --color-ink: ;
-  --color-primary-dark: ;
+  /* =========================================================
+     2. COMPONENT TOKENS
+     to use in JSX that refers to section 1
+     ========================================================= */
 
-  --font-body: "Segoe UI", system-ui, sans-serif;
+  /* --- Navbar (header) --- */
+  --color-nav: var(--color-surface);          /* Navbar background. */
+  --color-nav-line: var(--color-line);        /* Thin line under the navbar. */
+  --color-nav-link: var(--color-ink-soft);    /* Inactive nav links (Landing, Discover, Puzzles). */
+  --color-nav-link-hover: var(--color-ink);   /* Nav link while the mouse is over it. */
+  --color-nav-link-active: var(--color-brand); /* Current page's link and its underline. */
+
+  /* --- Card (the centered white boxes with content) --- */
+  --color-card: var(--color-surface);         /* Card background. */
+  --color-card-line: var(--color-line);       /* Card outline. */
+  --color-card-title: var(--color-ink);       /* Card headings. */
+
+  /* --- Buttons --- */
+  --color-button: var(--color-brand);              /* Main button background (Search). */
+  --color-button-hover: var(--color-brand-hover);  /* Main button on hover. */
+  --color-button-text: var(--color-ink-on-brand);  /* Text inside the main button. */
+  --color-button-quiet: var(--color-surface-soft); /* Secondary/low-priority button background (Cancel, Clear). */
+  --color-button-quiet-hover: var(--color-line);   /* Quiet button on hover. */
+
+  /* --- Text inputs and select boxes --- */
+  --color-field: var(--color-surface);        /* Input background (search box). */
+  --color-field-line: var(--color-line);      /* Input border. */
+  --color-field-focus: var(--color-brand);    /* Border/ring color when the input is clicked into. */
+  --color-field-placeholder: var(--color-ink-soft); /* Gray hint text inside empty inputs. */
+
+  /* --- Language selector (English / Türkçe dropdown) --- */
+  --color-language: var(--color-accent-soft); /* Dropdown background. */
+  --color-language-text: var(--color-accent-ink); /* Dropdown text. */
+  --color-language-active: var(--color-brand); /* Dropdown background when Turkish is selected. */
+
+  /* --- Fonts --- */
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif; /* Normal text, buttons, inputs. */
+  --font-heading: "Georgia", "Times New Roman", serif;     /* Page titles and the looked-up word itself. Gives a "dictionary" feel. */
+
+  /* --- Shape and depth --- */
+  --radius-card: 1rem;       /* Corner roundness of cards. */
+  --radius-control: 0.5rem;  /* Corner roundness of buttons, inputs, selects. */
+  --shadow-card: 0 4px 20px rgb(43 35 33 / 0.06); /* Very soft shadow under cards so they float slightly. */
+  --shadow-nav: 0 1px 6px rgb(43 35 33 / 0.06);   /* Faint shadow under the navbar. */
 }
 
 /* * { outline: 1px solid red; }  */
 
-/* 1. Prevent root overflow & set box model */
+/* Prevent root overflow & set box model */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-:root {
-  font-family: serif;
 }
 
 body {

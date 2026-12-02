@@ -39,7 +39,7 @@ function App() {
 
 
   return (
-    <div data-app="app-shell" className='min-h-dvh grid grid-cols-1 grid-rows-[auto_1fr] bg-primary'>
+    <div data-app="app-shell" className='min-h-dvh grid grid-cols-1 grid-rows-[auto_1fr] bg-page'>
 
       <Navbar setWhichPage={setWhichPage} setLanguageSelect={setLanguageSelect} languageSelect={languageSelect} whichPage={whichPage} />
 

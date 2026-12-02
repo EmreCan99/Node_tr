@@ -10,8 +10,8 @@ export default function LanguageSelector(props) {
     return (
         
         <select 
-            className= {clsx("bg-[#ffddb8] text-[#754800] border- border-gray-200 p-2 rounded-lg hover:bg-gray-100 active:bg-gray-300", 
-                props.languageSelect === "turkish" && "bg-nav-activeline text-white")}
+            className= {clsx("bg-accent-soft text-accent-ink border- border-gray-200 p-2 rounded-lg hover:bg-surface-soft active:bg-gray-300", 
+                props.languageSelect === "turkish" && "bg-brand hover:bg-brand-hover text-white")}
                 
             name="languageSelection" 
             id="languageSelection"
