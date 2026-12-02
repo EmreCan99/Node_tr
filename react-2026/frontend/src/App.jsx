@@ -31,7 +31,7 @@ function App() {
       })
       .catch((error) => {
         setStatus("error")
-        console.error("=> Api bağlantısı Yok ", error)
+        console.error(error)
       })
   }, [])
 

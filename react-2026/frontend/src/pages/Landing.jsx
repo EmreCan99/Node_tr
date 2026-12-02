@@ -61,19 +61,19 @@ export default function Landing({ status, languageSelect }) {
 
 
     return (
-        <main data-id="main-landing" className='w-full p-4 flex flex-col justify-start items-center '>
+        <main /* main-landing */ className='w-full p-4 flex flex-col justify-start items-center '>
             <section data-element="card" className='min-h-[50vh] max-w-[90lvw] mt-8 flex flex-col justify-start gap-4 '>
                 <h1 className="text-2xl text-center text-brand font-serif font-bold">{languageSelect === "english" ? "Dictionator" : "Sözlük"}</h1>
 
                 {/* API Status message */}
-                <p className="text-ink">{STATUS_LABELS[status]?.[languageSelect] ?? status}</p>
+                {/* <p className="text-ink">{STATUS_LABELS[status]?.[languageSelect] ?? status}</p> */}
 
-                <form onSubmit={handleSubmit} className="flex justify-start items-center flex-wrap gap-3">
-                    <input data-element="input-search" className="min-w-0 flex-[1_1_200px] py-1 px-2 bg-gray-100 rounded-lg border-[0.5px] border-gray-400 focus:shadow-[0_0_0_1px_#8e062350]"
+                <form onSubmit={handleSubmit} className="mt-5 flex justify-start items-center flex-wrap gap-3">
+                    <input /* "input-search" */ className="min-w-0 flex-[1_1_200px] py-1 px-2 bg-gray-100 rounded-lg border-[0.5px] border-gray-400 focus:shadow-[0_0_0_1px_#8e062350]"
                         type="text" placeholder={languageSelect === "english" ? "type your word" : "arama sözcüğünü yazın"} name="search-query"
                         value={query} onChange={(e) => setQuery(e.target.value)} />
 
-                    <button data-id="btn-search" type="submit" className="flex-[0_0_auto] py-1 px-2 bg-button rounded-lg border-[0.5px] text-button-text
+                    <button /* "btn-search" */ type="submit" className="flex-[0_0_auto] py-1 px-2 bg-button rounded-lg border-[0.5px] text-button-text
                                         hover:bg-button-hover active:bg-brand-soft" >
                         {languageSelect === "english" ? "Search" :
                             languageSelect === "turkish" ? "Ara" : null}
@@ -81,7 +81,7 @@ export default function Landing({ status, languageSelect }) {
                 </form>
 
                 {hasSearched &&
-                    <ol data-element="translation-results" className="pl-5" >
+                    <ol /* "translation-results" */ className="pl-5" >
                         {mapTranslationRender(translationEn)}
                     </ol>
                 }

@@ -1,21 +1,23 @@
 import { useState } from "react";
+import { clsx } from "clsx";
+import { User } from 'lucide-react';
 
 export default function SorguGame(props) {
 
     // States
-    const [currentWord, setCurrentWord] = useState("Çengel")
-
-
-
+    const [currentWord, setCurrentWord] = useState("çengel")
+    const [guessedLetters, setGuessedLetters] = useState([])
 
     // Letter Slots
-    const letterSlotsClasses = "p-3 border"
+    const letterSlotsClasses = "";
 
-    const letterSlots = currentWord.toLocaleUpperCase().split("").map((letter, index) => {
-        console.log("letter: ", letter)
+    const letterSlots = currentWord.split("").map((letter, index) => {
         return (
-            <span className={letterSlotsClasses} key={index}>
-                {letter}
+            <span key={index} className=
+                "border h-10 w-10 inline-flex items-center justify-center">
+                {
+                    guessedLetters.includes(letter) ? letter.toLocaleUpperCase("tr-TR") : null
+                }
             </span>
         )
     });
@@ -23,35 +25,65 @@ export default function SorguGame(props) {
     // Keyboard
     const alphabetTR = "abcçdefghıijklmnoöprsştuüvyz"
 
-    const keyboardKeyClasses = "p-2 border h-10 w-8"
+    function handleKeyPressed(letter) {
+        setGuessedLetters((prev) => {
+            return (!guessedLetters.includes(letter) ?
+                [...prev,
+                    letter
+                ] : prev
+            )
+        })
+    }
 
+    const keyboardKeyClasses = "";
 
-    const KeyboardKeys = alphabetTR.toLocaleUpperCase().split("").map((letter) => {
-        console.log("letter: ", letter)
+    console.log("guessedArray: ", guessedLetters)
+
+    const KeyboardKeys = alphabetTR.split("").map((letter) => {
+
+        const isLetterGuessed = guessedLetters.includes(letter)
+        const isLetterCorrect = isLetterGuessed && currentWord.includes(letter)
+        const isLetterWrong = isLetterGuessed && !currentWord.includes(letter)
+
+        
+        console.log("guessesd: ", isLetterGuessed, " corect: ", isLetterCorrect, " wrong: ", isLetterWrong, " letter: ", letter)
+
         return (
-            <button className={keyboardKeyClasses} key={letter}>
-                {letter}
+            <button onClick={() => handleKeyPressed(letter)}
+                key={letter}
+                disabled={guessedLetters.includes(letter)}
+                className={clsx("h-10 w-8 inline-flex items-center justify-center",
+                    "rounded-md  drop-shadow-xs ",
+                    "cursor-pointer hover:bg-slate-50 active:bg-white hover:scale-105 active:scale-95 transition-all duration-100",
+                    "disabled:pointer-events-none",
+                    !isLetterGuessed && "bg-slate-100",
+                    isLetterWrong && "bg-slate-300",
+                    isLetterCorrect && "bg-green-400"
+                )}
+            >
+
+                {letter.toLocaleUpperCase("tr-TR")}
             </button>
         )
     });
 
 
     return (
-        <div /* game-container */ className="border p-3 pt-10 px-8 h-full min-w-85 w-1/2 max-w-160 
-            flex flex-col  items-center gap-5">
+        <div /* game-container */ className=" bg-white p-3 pt-20 px-8 h-full min-w-85 w-2/5 max-w-160 
+            flex flex-col  items-center gap-5 rounded-md drop-shadow-[0px_1px_5px] drop-shadow-gray-300">
 
             <section /* letter-slots-container */
-                className="border p-2 mb-2 0 w-full flex flex-wrap justify-center gap-2">
+                className=" p-2 mb-12 0 w-full flex flex-wrap justify-center gap-2">
                 {letterSlots}
             </section>
 
             <section /* question-container */
-                className="border p-2 px-8 w-full text-center">
-                Bir yere takılmaya veya ucuna bir şey asmaya yarayan eğri demir, kanca
+                className=" border p-2 px-8 mb-5 w-full text-center">
+                Bir yere takılmaya veya ucuna bir şey asmaya yarayan eğri demir, kanca.
             </section>
 
             <section /* keyboard-container */
-                className="border p-2 mt-10 w-full flex flex-wrap justify-center gap-1">
+                className=" p-2 w-full flex flex-wrap justify-center gap-1">
                 {KeyboardKeys}
             </section>
 

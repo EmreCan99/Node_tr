@@ -1,4 +1,6 @@
 import { clsx } from 'clsx';
+import { User } from 'lucide-react';
+
 import LanguageSelector from "./LanguageSelector"
 
 /* *** Incoming Props ***
@@ -13,7 +15,7 @@ export default function Navbar(props) {
                         bg-nav drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-b-[0.5px] border-b-[#e1ddd7]">
             <div />
             <nav >
-                <ul className="mx-6 flex justify-center flex-wrap gap-6 text-nav-link">
+                <ul className="mx-3 flex justify-center flex-wrap gap-6 text-nav-link">
                     <li /* landing */ className={clsx("pb-0.5 transition-colors",
                         props.whichPage === "Landing" && "border-b border-nav-link-active text-nav-link-active"
                     )} >
@@ -43,7 +45,8 @@ export default function Navbar(props) {
             {/* Right container */}
             <section className="justify-self-end flex align-center gap-2">
                 <button /* user icon */ onClick={() => {}} className=" w-6 hover:bg-amber-50">
-                    <img src="/public/user.svg" alt="" />
+                    <User />
+
                 </button>
                 <LanguageSelector setLanguageSelect={props.setLanguageSelect} languageSelect={props.languageSelect} />
             </section>

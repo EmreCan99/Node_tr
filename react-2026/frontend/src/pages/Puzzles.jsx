@@ -7,7 +7,7 @@ export default function Puzzles() {
   
 
   return (
-    <main data-id="main-puzzles" className="p-10 flex justify-center items-center ">
+    <main data-id="main-puzzles" className=" bg-parchment-pattern p-10 flex justify-center items-center ">
       <Sorgu /> 
     </main>
   );
