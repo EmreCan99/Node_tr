@@ -61,7 +61,9 @@ export default function Landing({ status, languageSelect }) {
 
 
     return (
-        <main /* main-landing */ className='w-full p-4 flex flex-col justify-start items-center '>
+        <main /* main-landing */ className="w-full p-4 flex flex-col justify-start items-center 
+            transition-all duration-200 starting:opacity-0 starting:-translate-x-15">
+                
             <section data-element="card" className='min-h-[50vh] max-w-[90lvw] mt-8 flex flex-col justify-start gap-4 '>
                 <h1 className="text-2xl text-center text-brand font-serif font-bold">{languageSelect === "english" ? "Dictionator" : "Sözlük"}</h1>
 

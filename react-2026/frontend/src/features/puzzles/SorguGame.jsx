@@ -9,6 +9,8 @@ export default function SorguGame(props) {
 
 
     // States
+    const [gameStarted, setGameStarted] = useState(false)
+
     const [currentIndex, setCurrentIndex] = useState(0)
     const [lives, setLives] = useState(5)
     const [currentWord, setCurrentWord] = useState(questions[currentIndex].word)
@@ -29,13 +31,16 @@ export default function SorguGame(props) {
     console.log("lost: ", isGameLost)
 
     // Letter Slots
-
     const letterSlots = currentWord.split("").map((letter, index) => {
+        const isRevealed = guessedLetters.includes(letter)
+
         return (
-            <span key={index} className=
-                "border h-10 w-10 inline-flex items-center justify-center">
+            <span key={index} className={clsx(
+                "border h-10 w-10 inline-flex items-center justify-center",
+                "transition-all",
+                isRevealed ? "" : "")}>
                 {
-                    guessedLetters.includes(letter) ? letter.toLocaleUpperCase("tr-TR") : null
+                    isRevealed ? letter.toLocaleUpperCase("tr-TR") : null
                 }
             </span>
         )
@@ -84,7 +89,7 @@ export default function SorguGame(props) {
         )
     });
 
-        // For keyboard event listener
+    // For keyboard event listener
     useEffect(() => {
         function handleKeyDown(event) {
             // 1. Ignore shortcuts like Ctrl+R or Cmd+K, and ignore holding down a key
@@ -115,24 +120,40 @@ export default function SorguGame(props) {
         <div /* game-container */ className=" bg-white p-3 pt-10 px-8 h-full min-w-85 w-2/5 max-w-160 
             flex flex-col  items-center gap-1 rounded-md drop-shadow-[0px_1px_5px] drop-shadow-gray-300">
 
-            <section /* lives-counter */ className="border rounded-3xl min-w-15 p-2 min-h-8 flex flex-wrap justify-center items-center">
-                {isGameLost ? "Tekrar dene" : (isGameWon ? "Kazandın" : lives)}
-            </section>
-            <section /* letter-slots-container */
-                className=" p-2 mt-5 mb-12 0 w-full flex flex-wrap justify-center gap-2">
-                {letterSlots}
-            </section>
 
-            <section /* question-container */
-                className=" border p-2 px-8 mb-5 w-full text-center">
-                {questions[currentIndex].question}
-            </section>
 
-            <section /* keyboard-container */
-                className=" p-2 w-full flex flex-wrap justify-center gap-1">
-                {KeyboardKeys}
-            </section>
+            {!gameStarted ? <div /* Intro */>
+                <button /* start-game-btn */ onClick={() => setGameStarted(true)} className="p-3 border rounded-2xl bg-slate-100
+                    cursor-pointer hover:bg-slate-50 active:bg-white hover:scale-105 active:scale-95 transition-all duration-100">
+                    Yeni Oyun
+                </button>
+            </div> :
+
+                <div /* loaded-game-page */ className="">
+                    <section /* lives-counter */ className="border rounded-3xl min-w-15 p-2 min-h-8 flex flex-wrap justify-center items-center
+                    transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-50">
+                        {isGameLost ? "Tekrar dene" : (isGameWon ? "Kazandın" : lives)}
+                    </section>
+                    <section /* letter-slots-container */
+                        className=" p-2 mt-5 mb-12 0 w-full flex flex-wrap justify-center gap-2
+                        transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-90">
+                        {letterSlots}
+                    </section>
+
+                    <section /* question-container */
+                        className=" border p-2 px-8 mb-5 w-full text-center
+                        transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-130">
+                        {questions[currentIndex].question}
+                    </section>
+
+                    <section /* keyboard-container */
+                        className=" p-2 w-full flex flex-wrap justify-center gap-1
+                        transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-170">
+                        {KeyboardKeys}
+                    </section>
+                </div>}
 
         </div>
+
     )
 }

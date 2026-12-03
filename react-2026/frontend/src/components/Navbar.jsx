@@ -11,7 +11,7 @@ import LanguageSelector from "./LanguageSelector"
 
 export default function Navbar(props) {
     return (
-        <header className=" p-2 px-4 grid grid-cols-[1fr_auto_1fr] items-center justify-center]
+        <header className=" relative z-10 p-2 px-4 grid grid-cols-[1fr_auto_1fr] items-center justify-center
                         bg-nav drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-b-[0.5px] border-b-[#e1ddd7]">
             <div />
             <nav >
