@@ -2,14 +2,33 @@ import { useState, useEffect } from "react";
 import { clsx } from "clsx";
 import { User } from 'lucide-react';
 
+import questions from "./sorguData.json"
+
 export default function SorguGame(props) {
 
+
+
     // States
-    const [currentWord, setCurrentWord] = useState("çengel")
+    const [currentIndex, setCurrentIndex] = useState(0)
+    const [lives, setLives] = useState(5)
+    const [currentWord, setCurrentWord] = useState(questions[currentIndex].word)
     const [guessedLetters, setGuessedLetters] = useState([])
 
+    // Derived values
+    const isGameWon = currentWord.split("").every((letter) => guessedLetters.includes(letter))
+    const isGameLost = lives <= 0
+    const isGameOver = isGameWon || isGameLost
+
+
+    // Lives Counter
+    function livesCounter() {
+        if (lives <= 0) { return null }
+        setLives((prev) => prev - 1)
+    }
+    console.log(lives)
+    console.log("lost: ", isGameLost)
+
     // Letter Slots
-    const letterSlotsClasses = "";
 
     const letterSlots = currentWord.split("").map((letter, index) => {
         return (
@@ -26,6 +45,12 @@ export default function SorguGame(props) {
     const alphabetTR = "abcçdefghıijklmnoöprsştuüvyz"
 
     function handleKeyPressed(letter) {
+
+        // substract 1 life
+        if (!currentWord.includes(letter)) {
+            livesCounter()
+        }
+
         setGuessedLetters((prev) => {
             return (!guessedLetters.includes(letter) ?
                 [...prev,
@@ -35,18 +60,11 @@ export default function SorguGame(props) {
         })
     }
 
-    const keyboardKeyClasses = "";
-
-    console.log("guessedArray: ", guessedLetters)
-
     const KeyboardKeys = alphabetTR.split("").map((letter) => {
 
         const isLetterGuessed = guessedLetters.includes(letter)
         const isLetterCorrect = isLetterGuessed && currentWord.includes(letter)
         const isLetterWrong = isLetterGuessed && !currentWord.includes(letter)
-
-
-        console.log("guessesd: ", isLetterGuessed, " corect: ", isLetterCorrect, " wrong: ", isLetterWrong, " letter: ", letter)
 
         return (
             <button onClick={() => handleKeyPressed(letter)}
@@ -61,13 +79,12 @@ export default function SorguGame(props) {
                     isLetterCorrect && "bg-green-400"
                 )}
             >
-
                 {letter.toLocaleUpperCase("tr-TR")}
             </button>
         )
     });
 
-    // For keyboard event listener
+        // For keyboard event listener
     useEffect(() => {
         function handleKeyDown(event) {
             // 1. Ignore shortcuts like Ctrl+R or Cmd+K, and ignore holding down a key
@@ -85,9 +102,7 @@ export default function SorguGame(props) {
             if (normalizedAlphabet.includes(key) && !guessedLetters.includes(key)) {
                 handleKeyPressed(key);
             }
-            if (key === p && event.ctrlKey) {
-                console.log("crtl L clicked")
-            }
+
 
         }
 
@@ -97,17 +112,20 @@ export default function SorguGame(props) {
 
 
     return (
-        <div /* game-container */ className=" bg-white p-3 pt-20 px-8 h-full min-w-85 w-2/5 max-w-160 
-            flex flex-col  items-center gap-5 rounded-md drop-shadow-[0px_1px_5px] drop-shadow-gray-300">
+        <div /* game-container */ className=" bg-white p-3 pt-10 px-8 h-full min-w-85 w-2/5 max-w-160 
+            flex flex-col  items-center gap-1 rounded-md drop-shadow-[0px_1px_5px] drop-shadow-gray-300">
 
+            <section /* lives-counter */ className="border rounded-3xl min-w-15 p-2 min-h-8 flex flex-wrap justify-center items-center">
+                {isGameLost ? "Tekrar dene" : (isGameWon ? "Kazandın" : lives)}
+            </section>
             <section /* letter-slots-container */
-                className=" p-2 mb-12 0 w-full flex flex-wrap justify-center gap-2">
+                className=" p-2 mt-5 mb-12 0 w-full flex flex-wrap justify-center gap-2">
                 {letterSlots}
             </section>
 
             <section /* question-container */
                 className=" border p-2 px-8 mb-5 w-full text-center">
-                Bir yere takılmaya veya ucuna bir şey asmaya yarayan eğri demir, kanca.
+                {questions[currentIndex].question}
             </section>
 
             <section /* keyboard-container */

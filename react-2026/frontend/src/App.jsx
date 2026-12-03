@@ -46,7 +46,7 @@ useEffect(() => {
       event.preventDefault();
       console.log("k pressed")
     }
-
+    // Go to Puzzles Page
     if (isModifierPressed && !event.altKey && event.key.toLowerCase() === "p") {
       // Prevent the browser's built-in shortcut (e.g., focusing the address/search bar)
       event.preventDefault();
