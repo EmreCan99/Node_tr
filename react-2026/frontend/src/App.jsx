@@ -61,9 +61,8 @@ useEffect(() => {
 }, []);
 
 
-
   return (
-    <div data-app="app-shell" className='min-h-dvh grid grid-cols-1 grid-rows-[auto_1fr] bg-page'>
+    <div data-app="app-shell" className=' pb-16 md:pb-0 min-h-dvh grid grid-cols-1 grid-rows-[1fr_auto] md:grid-rows-[auto_1fr] bg-page'>
 
       <Navbar setWhichPage={setWhichPage} setLanguageSelect={setLanguageSelect} languageSelect={languageSelect} whichPage={whichPage} />
 
