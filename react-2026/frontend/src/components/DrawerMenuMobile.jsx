@@ -13,9 +13,9 @@ export default function DrawerMenuMobile(props) {
         <>
             {/* dark-overlay */}
             <div onClick={props.toggleDrawerMenu} className={clsx(
-                'fixed md:hidden z-30 w-dvw h-dvh bg-black/5',
+                'fixed md:hidden z-30 w-dvw h-dvh bg-black/10 backdrop-blur-[0.8px]',
                 !props.isDrawerOpen ? "" : "hidden"
-                )}>
+            )}>
             </div>
 
             <aside className={clsx(
@@ -24,13 +24,13 @@ export default function DrawerMenuMobile(props) {
                 "bg-nav drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-l-[0.5px] border-l-[#e1ddd7]",
                 "transition-all duration-300 ease-out",
                 props.isDrawerOpen ? "translate-x-full" : "translate-x-0"
-                )} >
+            )} >
 
                 {/* top-section */}
                 <section className="flex flex-row gap-2 self-end">
                     <LanguageSelector setLanguageSelect={props.setLanguageSelect} languageSelect={props.languageSelect} />
                     {/* user icon */}
-                    <button  className=" w-6 hover:bg-amber-50">
+                    <button className=" w-6 hover:bg-amber-50">
                         <User />
                     </button>
                 </section>
@@ -40,7 +40,18 @@ export default function DrawerMenuMobile(props) {
                     <li>aaa</li>
                     <li>aaa</li>
                 </ul>
-                <BurgerMenuButton toggleDrawerMenu={props.toggleDrawerMenu} />
+                <span className={clsx("relative self-end bottom-0",
+                    "transition-all duration-300 delay-200",
+                    !props.isDrawerOpen ? " translate-y-0 " : "translate-y-5"
+                   )}
+
+
+
+                >
+
+
+                    <BurgerMenuButton toggleDrawerMenu={props.toggleDrawerMenu} />
+                </span>
             </aside>
         </>
     )
