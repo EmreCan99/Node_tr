@@ -11,12 +11,17 @@ import LanguageSelector from "./LanguageSelector"
 */
 
 
-export default function Navbar({ setWhichPage, setLanguageSelect, languageSelect, whichPage }) {
+export default function Navbar({ ...props }) {
+
+
     return (
-        /* Hidden on Mobile md: */
+       
         <>
-            <NavbarDesktop setWhichPage={setWhichPage} setLanguageSelect={setLanguageSelect} languageSelect={languageSelect} whichPage={whichPage} />
-            <NavbarMobile setWhichPage={setWhichPage} setLanguageSelect={setLanguageSelect} languageSelect={languageSelect} whichPage={whichPage} />
+            {/* Hidden on Mobile md: */}
+            <NavbarDesktop {...props} />
+
+            {/* Displayed on mobile */}
+            <NavbarMobile {...props} />
         </>
 
     )

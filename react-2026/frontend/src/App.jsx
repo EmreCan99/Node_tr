@@ -3,6 +3,7 @@ import './App.css'
 import './styles/tokens.css'
 
 import Navbar from "./components/Navbar.jsx"
+import DrawerMenuMobile from "./components/DrawerMenuMobile.jsx"
 import Landing from "./pages/Landing.jsx"
 import Discover from "./pages/Discover.jsx"
 import Puzzles from "./pages/Puzzles.jsx"
@@ -13,12 +14,18 @@ function App() {
 
   const API_URL = import.meta.env.VITE_API_URL;
 
+  // States
+
   const [status, setStatus] = useState("Loading...")
   const [whichPage, setWhichPage] = useState("Landing")
   const [languageSelect, setLanguageSelect] = useState("english")
+  const [isDrawerOpen, setDrawerOpen] = useState("false")
 
-  // to use later in a fetch
-  const [loading, setLoading] = useState(true)
+
+  // Drawer Menu
+  function toggleDrawerMenu() {
+    setDrawerOpen((prev) => !prev)
+  }
 
   // Api Check
 
@@ -36,35 +43,41 @@ function App() {
   }, [])
 
   // Keyboard Shortcuts
-useEffect(() => {
-  function handleGlobalShortcuts(event) {
-    // Check Ctrl (Windows/Linux) OR Cmd (macOS), and ensure Alt/Shift aren't also held
-    const isModifierPressed = event.ctrlKey || event.metaKey;
+  useEffect(() => {
+    function handleGlobalShortcuts(event) {
+      // Check Ctrl (Windows/Linux) OR Cmd (macOS), and ensure Alt/Shift aren't also held
+      const isModifierPressed = event.ctrlKey || event.metaKey;
 
-    if (isModifierPressed && !event.altKey && event.key.toLowerCase() === "k") {
-      // Prevent the browser's built-in shortcut (e.g., focusing the address/search bar)
-      event.preventDefault();
-      console.log("k pressed")
+      if (isModifierPressed && !event.altKey && event.key.toLowerCase() === "k") {
+        // Prevent the browser's built-in shortcut (e.g., focusing the address/search bar)
+        event.preventDefault();
+        console.log("k pressed")
+      }
+      // Go to Puzzles Page
+      if (isModifierPressed && !event.altKey && event.key.toLowerCase() === "p") {
+        // Prevent the browser's built-in shortcut (e.g., focusing the address/search bar)
+        event.preventDefault();
+        setWhichPage("Puzzles");
+      }
+
+
     }
-    // Go to Puzzles Page
-    if (isModifierPressed && !event.altKey && event.key.toLowerCase() === "p") {
-      // Prevent the browser's built-in shortcut (e.g., focusing the address/search bar)
-      event.preventDefault();
-      setWhichPage("Puzzles");
-    }
 
-
-  }
-
-  window.addEventListener("keydown", handleGlobalShortcuts);
-  return () => window.removeEventListener("keydown", handleGlobalShortcuts);
-}, []);
+    window.addEventListener("keydown", handleGlobalShortcuts);
+    return () => window.removeEventListener("keydown", handleGlobalShortcuts);
+  }, []);
 
 
   return (
     <div data-app="app-shell" className=' pb-16 md:pb-0 min-h-dvh grid grid-cols-1 grid-rows-[1fr_auto] md:grid-rows-[auto_1fr] bg-page'>
 
-      <Navbar setWhichPage={setWhichPage} setLanguageSelect={setLanguageSelect} languageSelect={languageSelect} whichPage={whichPage} />
+      <Navbar
+        whichPage={whichPage} setWhichPage={setWhichPage}
+        languageSelect={languageSelect} setLanguageSelect={setLanguageSelect}
+        isDrawerOpen={isDrawerOpen} toggleDrawerMenu={toggleDrawerMenu} />
+      <DrawerMenuMobile
+        languageSelect={languageSelect} setLanguageSelect={setLanguageSelect}
+        isDrawerOpen={isDrawerOpen} toggleDrawerMenu={toggleDrawerMenu} />
 
       {  // Load the Landing page
         whichPage === "Landing" ? (
@@ -77,7 +90,7 @@ useEffect(() => {
           // Load the Puzzles page
         ) : whichPage === "Puzzles" ? (
           <Puzzles languageSelect={languageSelect} />
-        
+
         ) : null
       }
 
