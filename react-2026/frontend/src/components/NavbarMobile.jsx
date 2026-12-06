@@ -7,17 +7,63 @@ export default function NavbarMobile(props) {
     return (
         <header /* bottom-Nav-bar */ className="md:hidden fixed bottom-0 z-10
                         px-7  w-full flex items-center justify-between gap-3
-                        bg-nav drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-b-[0.5px] border-b-[#e1ddd7]">
-            <button onClick={() => props.setWhichPage("Landing")} className="py-5 px-4">
-                <House />
+                        bg-nav drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-t-[0.5px] border-t-[#e1ddd7]">
+
+            {/* landing-nav-item */}
+            <button onClick={() => props.setWhichPage("Landing")} className={clsx(
+                "py-3 px-4 flex flex-col items-center gap-1",
+                props.whichPage === "Landing" ?
+                    "text-nav-link-active "
+                    : "")}>
+
+                {/* top-border-indicator */}
+                {props.whichPage === "Landing" &&
+                    <span className="absolute top-0 bg-nav-link-active w-8 h-0.5 " ></span>}
+
+
+                <House strokeWidth={props.whichPage === "Landing" ? 2 : 1.50} />
+                <span className="text-[11px]">
+                    {props.languageSelect === "english" ? "Landing" : "Başlangıç"}
+                </span>
             </button>
-            <button className="py-5 px-4">
-                <Compass />
+
+
+            {/* discover-nav-item */}
+            <button className={clsx(
+                "py-3 px-4 flex flex-col items-center gap-1",
+                props.whichPage === "Discover" ?
+                    "text-nav-link-active"
+                    : "")}>
+
+                {/* top-border-indicator */}
+                {props.whichPage === "Discover" &&
+                    <span className="absolute top-0 bg-nav-link-active w-8 h-0.5 " ></span>}
+
+                <Compass strokeWidth={props.whichPage === "Discover" ? 2 : 1.50} />
+                <span className="text-[11px]">
+                    {props.languageSelect === "english" ? "Discover" : "Keşfet"}
+                </span>
             </button>
-            <button onClick={() => props.setWhichPage("Puzzles")} className="py-5 px-4">
-                <BowArrow />
+
+            {/* puzzles-nav-item */}
+            <button onClick={() => props.setWhichPage("Puzzles")} className={clsx(
+                "py-3 px-4 flex flex-col items-center gap-1",
+                props.whichPage === "Puzzles" ?
+                    "text-nav-link-active"
+                    : "")}>
+
+                {/* top-border-indicator */}
+                {props.whichPage === "Puzzles" &&
+                    <span className="absolute top-0 bg-nav-link-active w-8 h-0.5 " ></span>}
+                <BowArrow strokeWidth={props.whichPage === "Puzzles" ? 2 : 1.50} />
+                <span className="text-[11px]">
+                    {props.languageSelect === "english" ? "Puzzles" : "Bulmacalar"}
+                </span>
             </button>
-            <BurgerMenuButton toggleDrawerMenu={props.toggleDrawerMenu}/>
+
+            <BurgerMenuButton toggleDrawerMenu={props.toggleDrawerMenu} />
         </header>
     )
 }
+
+
