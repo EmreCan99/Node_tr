@@ -124,7 +124,7 @@ export default function SorguGame(props) {
                 <div /* Intro */>
                     <button /* start-game-btn */ onClick={() => setGameStarted(true)} className="py-3 px-2 border rounded-2xl bg-slate-100
                         cursor-pointer hover:bg-slate-50 active:bg-white hover:scale-105 active:scale-95 transition-all duration-100">
-                        Yeni Oyun
+                        {props.languageSelect === "tr" ? "Yeni Oyun" : "New Game"}
                     </button>
                 </div> :
 

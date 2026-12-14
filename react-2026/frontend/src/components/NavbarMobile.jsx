@@ -23,7 +23,7 @@ export default function NavbarMobile(props) {
 
                 <House strokeWidth={props.whichPage === "Landing" ? 2 : 1.50} />
                 <span className="text-[11px]">
-                    {props.languageSelect === "english" ? "Landing" : "Başlangıç"}
+                    {props.languageSelect === "en" ? "Landing" : "Başlangıç"}
                 </span>
             </button>
 
@@ -41,7 +41,7 @@ export default function NavbarMobile(props) {
 
                 <Compass strokeWidth={props.whichPage === "Discover" ? 2 : 1.50} />
                 <span className="text-[11px]">
-                    {props.languageSelect === "english" ? "Discover" : "Keşfet"}
+                    {props.languageSelect === "en" ? "Discover" : "Keşfet"}
                 </span>
             </button>
 
@@ -57,7 +57,7 @@ export default function NavbarMobile(props) {
                     <span className="absolute top-0 bg-nav-link-active w-8 h-0.5 " ></span>}
                 <BowArrow strokeWidth={props.whichPage === "Puzzles" ? 2 : 1.50} />
                 <span className="text-[11px]">
-                    {props.languageSelect === "english" ? "Puzzles" : "Bulmacalar"}
+                    {props.languageSelect === "en" ? "Puzzles" : "Bulmacalar"}
                 </span>
             </button>
 

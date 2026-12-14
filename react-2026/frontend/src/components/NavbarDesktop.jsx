@@ -17,7 +17,7 @@ export default function NavbarDesktop(props) {
                     )} >
 
                         <button type="button" onClick={() => props.setWhichPage("Landing")} >
-                            {props.languageSelect === "english" ? "Landing" : "Başlangıç"}
+                            {props.languageSelect === "en" ? "Landing" : "Başlangıç"}
                         </button>
                     </li>
                     <li /* discover */ className={clsx("pb-0.5 transition-colors",
@@ -25,7 +25,7 @@ export default function NavbarDesktop(props) {
                     )}>
 
                         <button type="button">
-                            {props.languageSelect === "english" ? "Discover" : "Keşfet"}
+                            {props.languageSelect === "en" ? "Discover" : "Keşfet"}
                         </button>
                     </li>
                     <li /* puzzles */ className={clsx("pb-0.5 transition-colors",
@@ -33,7 +33,7 @@ export default function NavbarDesktop(props) {
                     )}>
 
                         <button type="button" onClick={() => props.setWhichPage("Puzzles")}>
-                            {props.languageSelect === "english" ? "Puzzles" : "Bulmacalar"}
+                            {props.languageSelect === "en" ? "Puzzles" : "Bulmacalar"}
                         </button>
                     </li>
                 </ul>

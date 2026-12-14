@@ -14,21 +14,20 @@ function App() {
 
   const API_URL = import.meta.env.VITE_API_URL;
 
-  // States
-
+  // ============================================================================
+  // STATES
+  // ============================================================================
   const [status, setStatus] = useState("Loading...")
   const [whichPage, setWhichPage] = useState("Landing")
-  const [languageSelect, setLanguageSelect] = useState("english")
   const [isDrawerOpen, setDrawerOpen] = useState("false")
 
+  // initialize the state from the localstorage
+  const [languageSelect, setLanguageSelect] = useState(() => {
+    return (localStorage.getItem("languageSelect") || "en")
+  })
 
-  // Drawer Menu
-  function toggleDrawerMenu() {
-    setDrawerOpen((prev) => !prev)
-  }
 
   // Api Check
-
   useEffect(() => {
     fetch(`${API_URL}/api/check`)
       .then((res) => res.json())
@@ -42,6 +41,17 @@ function App() {
       })
   }, [])
 
+  // localstorage => langauge selector
+  useEffect(() => {
+    if (typeof Storage !== "undefined") {
+      console.log("browser supports localstorage")
+      localStorage.setItem("languageSelect", languageSelect)
+    } else {
+      console.log("browser does NOT supports localstorage")
+    }
+
+  }, [languageSelect])
+
   // Keyboard Shortcuts
   useEffect(() => {
     function handleGlobalShortcuts(event) {
@@ -54,13 +64,20 @@ function App() {
         event.preventDefault();
         setWhichPage("Puzzles");
       }
-
-
     }
 
     window.addEventListener("keydown", handleGlobalShortcuts);
     return () => window.removeEventListener("keydown", handleGlobalShortcuts);
   }, []);
+
+  // ============================================================================
+  // UTILITIES
+  // ============================================================================
+
+  // Drawer Menu
+  function toggleDrawerMenu() {
+    setDrawerOpen((prev) => !prev)
+  }
 
 
   return (

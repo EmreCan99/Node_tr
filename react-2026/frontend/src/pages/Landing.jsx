@@ -12,16 +12,16 @@ export default function Landing({ status, languageSelect }) {
 
     const STATUS_LABELS = {
         loading: {
-            english: "🟡 Loading...",
-            turkish: "🟡 Yükleniyor..."
+            en: "🟡 Loading...",
+            tr: "🟡 Yükleniyor..."
         },
         alive: {
-            english: "🟢 Server is Alive",
-            turkish: "🟢 Sunucuya Bağlanıldı"
+            en: "🟢 Server is Alive",
+            tr: "🟢 Sunucuya Bağlanıldı"
         },
         error: {
-            english: "🔴 Server Not Reachable",
-            turkish: "🔴 Sunucuya Bağlanılamadı"
+            en: "🔴 Server Not Reachable",
+            tr: "🔴 Sunucuya Bağlanılamadı"
         }
     }
 
@@ -65,20 +65,20 @@ export default function Landing({ status, languageSelect }) {
             transition-all duration-200 starting:opacity-0 starting:-translate-x-15">
                 
             <section data-element="card" className='min-h-[50vh] max-w-[90lvw] mt-8 flex flex-col justify-start gap-4 '>
-                <h1 className="text-2xl text-center text-brand font-serif font-bold">{languageSelect === "english" ? "Dictionator" : "Sözlük"}</h1>
+                <h1 className="text-2xl text-center text-brand font-serif font-bold">{languageSelect === "en" ? "Dictionator" : "Sözlük"}</h1>
 
                 {/* API Status message */}
                 {/* <p className="text-ink">{STATUS_LABELS[status]?.[languageSelect] ?? status}</p> */}
 
                 <form onSubmit={handleSubmit} className="mt-5 flex justify-start items-center flex-wrap gap-3">
                     <input /* "input-search" */ className="min-w-0 flex-[1_1_200px] py-1 px-2 bg-gray-100 rounded-lg border-[0.5px] border-gray-400 focus:shadow-[0_0_0_1px_#8e062350]"
-                        type="text" placeholder={languageSelect === "english" ? "type your word" : "arama sözcüğünü yazın"} name="search-query"
+                        type="text" placeholder={languageSelect === "en" ? "type your word" : "arama sözcüğünü yazın"} name="search-query"
                         value={query} onChange={(e) => setQuery(e.target.value)} />
 
                     <button /* "btn-search" */ type="submit" className="flex-[0_0_auto] py-1 px-2 bg-button rounded-lg border-[0.5px] text-button-text
                                         hover:bg-button-hover active:bg-brand-soft" >
-                        {languageSelect === "english" ? "Search" :
-                            languageSelect === "turkish" ? "Ara" : null}
+                        {languageSelect === "en" ? "Search" :
+                            languageSelect === "tr" ? "Ara" : null}
                     </button>
                 </form>
 
