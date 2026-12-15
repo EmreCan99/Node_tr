@@ -3,6 +3,8 @@
 import express from "express";
 import cors from "cors";
 
+import pool, { initDb } from "./db.js";
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -10,8 +12,21 @@ app.use(express.json());
 const PORT = process.env.PORT || 3001;
 
 
+// Fetch all puzzles
+app.get("/api/puzzles", async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT id, word, question FROM puzzles ORDER BY id ASC;"
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error("Error fetching puzzles:", err);
+    res.status(500).json({ error: "Database error" });
+  }
+});
 
-// 1. Health check route (visit http://localhost:3001/api/check in your browser to test)
+
+// Health check route (http://localhost:3001/api/check)
 app.get("/api/check", (req, res) => {
     console.log("logging the server.js/");
     res.json({
