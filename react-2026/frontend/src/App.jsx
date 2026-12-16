@@ -12,7 +12,7 @@ import Puzzles from "./pages/Puzzles.jsx"
 
 function App() {
 
-  const API_URL = import.meta.env.VITE_API_URL;
+  const VITE_NODE_API_URL = import.meta.env.VITE_NODE_API_URL;
 
   // ============================================================================
   // STATES
@@ -26,14 +26,16 @@ function App() {
     return (localStorage.getItem("languageSelect") || "en")
   })
 
+  
 
   // Api Check
   useEffect(() => {
-    fetch(`${API_URL}/api/check`)
+    fetch(`${VITE_NODE_API_URL}/api/check`)
       .then((res) => res.json())
       .then((data) => {
-        setStatus(data.status)
-        console.log("The API Path is: ", API_URL)
+        setStatus(data.message)
+        console.log("The API Path is: ", VITE_NODE_API_URL)
+        console.log("The data is: ", data.message)
       })
       .catch((error) => {
         setStatus("error")
@@ -41,10 +43,10 @@ function App() {
       })
   }, [])
 
+
   // localstorage => langauge selector
   useEffect(() => {
     if (typeof Storage !== "undefined") {
-      console.log("browser supports localstorage")
       localStorage.setItem("languageSelect", languageSelect)
     } else {
       console.log("browser does NOT supports localstorage")
