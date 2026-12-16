@@ -5,8 +5,8 @@ import { User, ArrowRight } from 'lucide-react';
 
 export default function SorguGame(props) {
 
-    // Enviroments
-    const VITE_NODE_API_URL = import.meta.env.VITE_NODE_API_URL;
+    // Environments
+    const VITE_NODE_API_URL = import.meta.env.VITE_NODE_API_URL || "https://nodeapi.ilkbetik.cloud";
 
 
     // States
@@ -168,7 +168,7 @@ export default function SorguGame(props) {
                         {/* Next question button */}
                         <button
                             onClick={() => incrementIndex()} 
-                            className="self-end cursor-pointer -my-5
+                            className="self-end cursor-pointer 
                             hover:scale-105 active:scale-95 transition-all duration-100">
                             <ArrowRight strokeWidth={1.5}/>
                         </button>
