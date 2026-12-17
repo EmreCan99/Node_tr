@@ -20,6 +20,7 @@ function App() {
   const [status, setStatus] = useState("Loading...")
   const [whichPage, setWhichPage] = useState("Landing")
   const [isDrawerOpen, setDrawerOpen] = useState("false")
+  const [todaysDate, setTodaysDate] = useState()
 
   // initialize the state from the localstorage
   const [languageSelect, setLanguageSelect] = useState(() => {
@@ -41,6 +42,14 @@ function App() {
         setStatus("error")
         console.error(error)
       })
+  }, [])
+
+  // Api Get Date
+  useEffect (() => {
+    fetch(`${VITE_NODE_API_URL}/api/date`)
+      .then((res) => res.json())
+      .then((data) => setTodaysDate(data))
+      .catch((err) => console.log("Error while fetching the date: ", err))
   }, [])
 
 
@@ -95,7 +104,7 @@ function App() {
 
       {  // Load the Landing page
         whichPage === "Landing" ? (
-          <Landing status={status} languageSelect={languageSelect} />
+          <Landing status={status} languageSelect={languageSelect} todaysDate={todaysDate}/>
 
           // Load the Discover page
         ) : whichPage === "Discover" ? (

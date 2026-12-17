@@ -29,7 +29,7 @@ export default function SorguGame(props) {
             .catch((err) => {
                 console.log("from SorguGame fetch error: ", err)
             })
-            .finally(setIsGameLoading(false))
+            .finally(() => setIsGameLoading(false))
     }, [])
 
 

@@ -3,7 +3,7 @@ import { searchWord } from "../services/dictionaryService.js"
 
 
 
-export default function Landing({ status, languageSelect }) {
+export default function Landing({ status, languageSelect, todaysDate }) {
 
     const [query, setQuery] = useState("")
     const [translationEn, setTranslationEn] = useState([])
@@ -50,11 +50,11 @@ export default function Landing({ status, languageSelect }) {
     // Map the results <li> for the state array: translationEn
     // + the styling of the items
     function mapTranslationRender(array) {
-        
-        return(
-        array.length > 0 ?
-        array.map((x) => { return <li className="pb-2 list-decimal list-outside">{x} </li> })
-        : <li className="list-none -ml-5">No result</li>
+
+        return (
+            array.length > 0 ?
+                array.map((x) => { return <li className="pb-2 list-decimal list-outside">{x} </li> })
+                : <li className="list-none -ml-5">No result</li>
         )
     }
 
@@ -63,7 +63,7 @@ export default function Landing({ status, languageSelect }) {
     return (
         <main /* main-landing */ className="w-full p-4 flex flex-col justify-start items-center 
             transition-all duration-200 starting:opacity-0 starting:-translate-x-15">
-                
+
             <section data-element="card" className='min-h-[50vh] max-w-[90lvw] mt-8 flex flex-col justify-start gap-4 '>
                 <h1 className="text-2xl text-center text-brand font-serif font-bold">{languageSelect === "en" ? "Dictionator" : "Sözlük"}</h1>
 
@@ -87,6 +87,10 @@ export default function Landing({ status, languageSelect }) {
                         {mapTranslationRender(translationEn)}
                     </ol>
                 }
+
+                {todaysDate ?
+                    <p>{todaysDate.fullDateString}</p>
+                    : null}
 
 
             </section>
