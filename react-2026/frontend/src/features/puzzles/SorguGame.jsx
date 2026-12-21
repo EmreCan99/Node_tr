@@ -1,19 +1,28 @@
 import { useState, useEffect } from "react";
 import { clsx } from "clsx";
 import { User, ArrowRight } from 'lucide-react';
+import heartImg from '../../assets/heart.png';
 
+/* The Date Format
+    fullDateString: fullDateString,
+    year: year,
+    month: month,
+    day: day
+*/
+const aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 export default function SorguGame(props) {
 
     // Environments
     const VITE_NODE_API_URL = import.meta.env.VITE_NODE_API_URL || "https://nodeapi.ilkbetik.cloud";
 
+    const totalLives = 5
 
     // States
     const [gameStarted, setGameStarted] = useState(false)
     const [isGameLoading, setIsGameLoading] = useState(true)
     const [currentIndex, setCurrentIndex] = useState(0)
-    const [lives, setLives] = useState(5)
+    const [lives, setLives] = useState(totalLives)
     const [guessedLetters, setGuessedLetters] = useState([])
     const [puzzles, setPuzzles] = useState([])
 
@@ -50,11 +59,24 @@ export default function SorguGame(props) {
         setLives((prev) => prev - 1)
     }
 
+    const heartsArray = [];
+    for (let i = 0; i < lives; i++) {
+        heartsArray.push(
+            <img src={heartImg} alt="heart-logo" key={i}
+                className="w-6"
+            />
+        )
+    }
+
+
+    // RESET the current game
     // incremet the index
     function incrementIndex() {
         console.log(currentIndex)
-        if (currentIndex < puzzles.length - 1){
+        if (currentIndex < puzzles.length - 1) {
             setCurrentIndex((i) => i + 1)
+            setGuessedLetters((prev) => [])
+            setLives((prev) => totalLives)
         }
     }
 
@@ -68,7 +90,7 @@ export default function SorguGame(props) {
 
         return (
             <span key={index} className={clsx(
-                "border h-8 w-8 inline-flex items-center justify-center",
+                "border rounded-sm h-8 w-8 inline-flex items-center justify-center",
                 "transition-all",
                 isRevealed ? "" : "")}>
                 {
@@ -77,6 +99,8 @@ export default function SorguGame(props) {
             </span>
         )
     });
+
+
 
     // Keyboard
     const alphabetTR = "abcçdefghıijklmnoöprsştuüvyz"
@@ -97,6 +121,7 @@ export default function SorguGame(props) {
         })
     }
 
+
     const KeyboardKeys = alphabetTR.split("").map((letter) => {
 
         const isLetterGuessed = guessedLetters.includes(letter)
@@ -108,10 +133,10 @@ export default function SorguGame(props) {
                 key={letter}
                 disabled={guessedLetters.includes(letter)}
                 className={clsx("h-10 w-8 inline-flex items-center justify-center",
-                    "rounded-md  drop-shadow-xs ",
+                    "rounded-md  drop-shadow-xs border-[0.5px] border-slate-300",
                     "cursor-pointer hover:bg-slate-50 active:bg-white hover:scale-105 active:scale-95 transition-all duration-100",
                     "disabled:pointer-events-none",
-                    !isLetterGuessed && "bg-slate-100",
+                    !isLetterGuessed && "bg-slate-50",
                     isLetterWrong && "bg-slate-300",
                     isLetterCorrect && "bg-green-400"
                 )}
@@ -145,9 +170,8 @@ export default function SorguGame(props) {
         return () => window.removeEventListener("keydown", handleKeyDown);
     }, [guessedLetters, currentWord]);
 
-
     return (
-        <div /* game-container */ className=" bg-white p-3 pt-10 px-8 h-full min-w-85 w-2/5 max-w-160 
+        <div /* game-container */ className=" bg-white p-3 pt-5 px-8 h-full min-w-85 w-2/5 max-w-160 
             flex flex-col items-center gap-1 rounded-md drop-shadow-[0px_1px_5px] drop-shadow-gray-300">
 
             {!gameStarted ?
@@ -163,20 +187,36 @@ export default function SorguGame(props) {
                         loading
                     </div>
                     :
-                    <div /* loaded-game-page */ className="flex flex-col items-center">
+                    /* loaded-game-page */
+                    <div className="flex flex-col items-center">
 
-                        {/* Next question button */}
-                        <button
-                            onClick={() => incrementIndex()} 
-                            className="self-end cursor-pointer 
+                        <div className="w-full flex justify-between h-5 ">
+
+                            {/* Todays Date */}
+                            <p className="text-gray-500 font-light text-sm">
+                                {props.todaysDate.day} {aylar[props.todaysDate.month]} Kelime Bulmacası
+                            </p>
+
+                            {/* Next question button */}
+                            <button
+                                onClick={() => incrementIndex()}
+                                className="p-0.5 self-end cursor-pointer border-[0.5px] border-slate-300 bg-slate-50 rounded-sm
                             hover:scale-105 active:scale-95 transition-all duration-100">
-                            <ArrowRight strokeWidth={1.5}/>
-                        </button>
+                                <ArrowRight strokeWidth={1} size={20} />
+                            </button>
+                        </div>
 
-                        <section /* lives-counter */ className="border rounded-3xl w-20 min-w-15 p-2 min-h-8 self-center flex flex-wrap justify-center items-center
+                        <div /* divider line */ className="border-b-[0.5px] border-slate-300 w-full h-0.5 mb-4 mt-2"></div>
+
+                        {/* lives-counter */}
+                        <section className="border-[0.5px] border-slate-300 bg-slate-50 rounded-3xl w-35 min-w-15 p-1 min-h-8 self-center flex flex-wrap justify-center items-center
                         transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-50">
-                            {isGameLost ? "Tekrar dene" : (isGameWon ? "Kazandın" : lives)}
+                            <div id="heart-container" className="flex">
+                                {heartsArray}
+                            </div>
                         </section>
+
+
                         <section /* letter-slots-container */
                             className=" py-2 px-1 mt-5 mb-12 0 w-full flex flex-wrap justify-center gap-2
                         transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-90">
@@ -184,7 +224,7 @@ export default function SorguGame(props) {
                         </section>
 
                         <section /* question-container */
-                            className=" border p-2 px-8 mb-5 w-full text-center
+                            className=" border border-slate-300 rounded-sm p-2 px-8 mb-5 w-full text-center
                         transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-130">
                             {currentQuestion.question}
                         </section>

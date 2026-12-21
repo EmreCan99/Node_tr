@@ -112,7 +112,7 @@ function App() {
 
           // Load the Puzzles page
         ) : whichPage === "Puzzles" ? (
-          <Puzzles languageSelect={languageSelect} />
+          <Puzzles languageSelect={languageSelect} todaysDate={todaysDate} />
 
         ) : null
       }
