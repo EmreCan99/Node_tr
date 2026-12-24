@@ -2,52 +2,18 @@
 import { useState } from "react";
 
 export default function Discover() {
-  const [prompt, setPrompt] = useState("");
-  const [reply, setReply] = useState("");
-  const [loading, setLoading] = useState(false);
-
-
-  const handleSend = async (e) => {
-    e.preventDefault();
-    if (!prompt.trim()) return;
-
-    setLoading(true);
-    setReply("");
-
-    const NODE_API_URL = import.meta.env.VITE_NODE_API_URL;
-
-    try {
-        const res = await fetch(`${NODE_API_URL}/api/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || "Request failed");
-
-      setReply(data.reply);
-    } catch (err) {
-      setReply(`Error: ${err.message}`);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
-    <main className='discover'>
-      <form onSubmit={handleSend}>
-        <input
-          value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
-          placeholder="Ask the LLM..."
-        />
-        <button type="submit" disabled={loading}>
-          {loading ? "Thinking..." : "Send"}
-        </button>
-      </form>
+    <main id="main-discover" className=" bg-wiggle-pattern p-10 flex justify-center items-center ">
 
-      {reply && <p>{reply}</p>}
+      {/* Central Card */}
+      <div className=" bg-white p-3 pt-5 px-8 h-full min-w-100 w-3/5 max-w-160 
+            rounded-md drop-shadow-[0px_1px_5px] drop-shadow-gray-300">
+
+
+      </div>
+
+
     </main>
   );
 }

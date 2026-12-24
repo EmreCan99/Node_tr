@@ -29,7 +29,7 @@ export default function NavbarMobile(props) {
 
 
             {/* discover-nav-item */}
-            <button className={clsx(
+            <button /* onClick={() => props.setWhichPage("Discover")} */ className={clsx(
                 "py-3 px-4 flex flex-col items-center gap-1",
                 props.whichPage === "Discover" ?
                     "text-nav-link-active"

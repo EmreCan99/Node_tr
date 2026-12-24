@@ -6,13 +6,16 @@ import LanguageSelector from "./LanguageSelector"
 
 export default function NavbarDesktop(props) {
     return (
-        <header /* top-Nav-bar */ className="hidden md:grid relative z-10 
+        /* top-Nav-bar */
+        <header className="hidden md:grid relative z-10 
                          p-2 px-4  grid-cols-[1fr_auto_1fr] items-center justify-center
                         bg-nav drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-b-[0.5px] border-b-[#e1ddd7]">
             <div />
             <nav >
                 <ul className="mx-3 flex justify-center flex-wrap gap-6 text-nav-link">
-                    <li /* landing */ className={clsx("pb-0.5 transition-colors",
+
+                    {/* landing */}
+                    <li className={clsx("pb-0.5 transition-colors",
                         props.whichPage === "Landing" && "border-b border-nav-link-active text-nav-link-active"
                     )} >
 
@@ -20,15 +23,19 @@ export default function NavbarDesktop(props) {
                             {props.languageSelect === "en" ? "Landing" : "Başlangıç"}
                         </button>
                     </li>
-                    <li /* discover */ className={clsx("pb-0.5 transition-colors",
+
+                    {/* discover */}
+                    <li className={clsx("pb-0.5 transition-colors",
                         props.whichPage === "Discover" && "border-b border-nav-link-active text-nav-link-active"
                     )}>
 
-                        <button type="button">
+                        <button type="button" /* onClick={() => props.setWhichPage("Discover")} */>
                             {props.languageSelect === "en" ? "Discover" : "Keşfet"}
                         </button>
                     </li>
-                    <li /* puzzles */ className={clsx("pb-0.5 transition-colors",
+
+                    {/* puzzles */}
+                    <li className={clsx("pb-0.5 transition-colors",
                         props.whichPage === "Puzzles" && "border-b border-nav-link-active text-nav-link-active"
                     )}>
 

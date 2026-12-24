@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
 import { clsx } from "clsx";
+import { AnimatePresence, easeIn, easeOut, motion, scale, spring, stagger, useAnimate } from "motion/react";
 import { User, ArrowRight } from 'lucide-react';
-import heartImg from '../../assets/heart.png';
+import heartImg from '../../assets/love.png';
+import { animate } from "motion";
+
 
 /* The Date Format
     fullDateString: fullDateString,
@@ -26,6 +29,8 @@ export default function SorguGame(props) {
     const [guessedLetters, setGuessedLetters] = useState([])
     const [puzzles, setPuzzles] = useState([])
 
+    const [scope, animate] = useAnimate()
+
 
     // Fetch the questions from Node backend <= postgres puzzles table
     useEffect(() => {
@@ -47,6 +52,7 @@ export default function SorguGame(props) {
     const puzzlesLoaded = puzzles.length > 0
     const currentQuestion = gameStarted && puzzlesLoaded ? puzzles[currentIndex] : null
     const currentWord = currentQuestion?.word?.toLocaleLowerCase("tr-TR") ?? ""
+    
 
     const isGameWon = currentWord.split("").every((letter) => guessedLetters.includes(letter))
     const isGameLost = lives <= 0
@@ -88,8 +94,10 @@ export default function SorguGame(props) {
     const letterSlots = currentWord.split("").map((letter, index) => {
         const isRevealed = guessedLetters.includes(letter)
 
+        isRevealed && animSlotFilled();
+
         return (
-            <span key={index} className={clsx(
+            <span ref={scope} key={index} className={clsx(
                 "border rounded-sm h-8 w-8 inline-flex items-center justify-center",
                 "transition-all",
                 isRevealed ? "" : "")}>
@@ -170,13 +178,30 @@ export default function SorguGame(props) {
         return () => window.removeEventListener("keydown", handleKeyDown);
     }, [guessedLetters, currentWord]);
 
+    // ANIMATIONS
+
+    async function animSlotFilled() {
+    await animate(
+      scope.current,
+      { y: [0, -4, -8, -8, -1, 0] },
+      { duration: 0.32, ease: "easeInOut" }
+    );
+  }
+
+
     return (
-        <div /* game-container */ className=" bg-white p-3 pt-5 px-8 h-full min-w-85 w-2/5 max-w-160 
+        /* game-container */
+        <div className=" bg-white p-3 pt-5 px-8 h-full min-w-85 w-2/5 max-w-160 
             flex flex-col items-center gap-1 rounded-md drop-shadow-[0px_1px_5px] drop-shadow-gray-300">
 
             {!gameStarted ?
-                <div /* Intro */>
-                    <button /* start-game-btn */ onClick={() => setGameStarted(true)} className="py-3 px-2 border rounded-2xl bg-slate-100
+            
+                /* Intro */
+                <div className="flex flex-col justify-center p-3">
+                    <p className="mb-5"> </p>
+
+                    {/* start-game-btn */}
+                    <button onClick={() => setGameStarted(true)} className="py-3 px-2 border rounded-2xl bg-slate-100
                         cursor-pointer hover:bg-slate-50 active:bg-white hover:scale-105 active:scale-95 transition-all duration-100">
                         {props.languageSelect === "tr" ? "Yeni Oyun" : "New Game"}
                     </button>
@@ -209,31 +234,35 @@ export default function SorguGame(props) {
                         <div /* divider line */ className="border-b-[0.5px] border-slate-300 w-full h-0.5 mb-4 mt-2"></div>
 
                         {/* lives-counter */}
-                        <section className="border-[0.5px] border-slate-300 bg-slate-50 rounded-3xl w-35 min-w-15 p-1 min-h-8 self-center flex flex-wrap justify-center items-center
-                        transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-50">
+                        <motion.section className="border-[0.5px] border-slate-300 bg-slate-50 rounded-3xl w-35 min-w-15 p-1 min-h-8 self-center flex flex-wrap justify-center items-center"
+                            initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} 
+                            transition={{ ease: easeOut, delay: 0 , opacity: {duration: 0.1}, scale: {duration: 0.6, type:"spring"}  }}
+                        >
                             <div id="heart-container" className="flex">
                                 {heartsArray}
                             </div>
-                        </section>
+                        </motion.section>
 
 
-                        <section /* letter-slots-container */
-                            className=" py-2 px-1 mt-5 mb-12 0 w-full flex flex-wrap justify-center gap-2
-                        transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-90">
+                        <motion.section /* letter-slots-container */
+                            className=" py-2 px-1 mt-5 mb-12 0 w-full flex flex-wrap justify-center gap-2"
+                            initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ ease: easeOut, delay: 0.0 }}
+                        >
                             {letterSlots}
-                        </section>
+                        </motion.section>
 
-                        <section /* question-container */
-                            className=" border border-slate-300 rounded-sm p-2 px-8 mb-5 w-full text-center
-                        transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-130">
+                        <motion.section /* question-container */
+                            className=" border border-slate-300 rounded-sm p-2 px-8 mb-5 w-full text-center"
+                            initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ ease: easeOut, delay: 0.05 }}
+                        >
                             {currentQuestion.question}
-                        </section>
+                        </motion.section>
 
-                        <section /* keyboard-container */
-                            className=" p-2 w-full flex flex-wrap justify-center gap-1
-                        transition-all duration-300 starting:opacity-0 starting:translate-y-3 delay-170">
+                        <motion.section /* keyboard-container */
+                            className=" p-2 w-full flex flex-wrap justify-center gap-1"
+                            initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ ease: easeOut, delay: 0.10 }}>
                             {KeyboardKeys}
-                        </section>
+                        </motion.section>
                     </div>
 
             }
