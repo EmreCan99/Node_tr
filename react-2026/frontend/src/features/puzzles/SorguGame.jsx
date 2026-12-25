@@ -86,9 +86,6 @@ export default function SorguGame(props) {
         }
     }
 
-    console.log("dıştaki: ", currentIndex)
-    console.log("puzzles.length: ", puzzles.length)
-    console.log("puzzlesLoaded: ", puzzlesLoaded)
 
     // Letter Slots
     const letterSlots = currentWord.split("").map((letter, index) => {

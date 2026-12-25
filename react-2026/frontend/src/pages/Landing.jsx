@@ -3,7 +3,7 @@ import { searchWord } from "../services/dictionaryService.js"
 
 
 
-export default function Landing({ status, languageSelect, todaysDate }) {
+export default function Landing({ status, setWhichPage, languageSelect, todaysDate }) {
 
     const [query, setQuery] = useState("")
     const [translationEn, setTranslationEn] = useState([])
@@ -31,6 +31,10 @@ export default function Landing({ status, languageSelect, todaysDate }) {
         e.preventDefault()
         setHasSearched(true)
         console.log("query: ", query)
+
+        if (query === "q") {
+            setWhichPage("Discover")
+        }
 
         const entry = await searchWord(query)
         console.log("entry: ", entry)

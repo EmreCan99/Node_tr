@@ -92,7 +92,7 @@ function App() {
 
 
   return (
-    <div data-app="app-shell" className=' pb-16 md:pb-0 min-h-dvh grid grid-cols-1 grid-rows-[1fr_auto] md:grid-rows-[auto_1fr] bg-page'>
+    <div data-app="app-shell" className=' pb-16 md:pb-0 min-h-dvh ?? h-dvh overflow-hidden ?? grid grid-cols-1 grid-rows-[1fr_auto] md:grid-rows-[auto_1fr] bg-page'>
 
       <Navbar
         whichPage={whichPage} setWhichPage={setWhichPage}
@@ -104,7 +104,7 @@ function App() {
 
       {  // Load the Landing page
         whichPage === "Landing" ? (
-          <Landing status={status} languageSelect={languageSelect} todaysDate={todaysDate}/>
+          <Landing status={status} setWhichPage={setWhichPage} languageSelect={languageSelect} todaysDate={todaysDate}/>
 
           // Load the Discover page
         ) : whichPage === "Discover" ? (

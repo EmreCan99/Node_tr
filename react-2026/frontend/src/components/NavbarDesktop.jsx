@@ -29,7 +29,7 @@ export default function NavbarDesktop(props) {
                         props.whichPage === "Discover" && "border-b border-nav-link-active text-nav-link-active"
                     )}>
 
-                        <button type="button" /* onClick={() => props.setWhichPage("Discover")} */>
+                        <button type="button" onClick={() => props.setWhichPage("Discover")}>
                             {props.languageSelect === "en" ? "Discover" : "Keşfet"}
                         </button>
                     </li>
