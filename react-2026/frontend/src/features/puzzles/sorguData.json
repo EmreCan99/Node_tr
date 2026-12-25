@@ -9,5 +9,12 @@
         "id": "q02",
         "word":"karga",
         "question": "Kanatları geniş, tüyleri kara, gagası dişli, tarla ve bahçelere zararlı ötücü kuş"
+    },
+    {
+        "id": "q03",
+        "word":"boncuk",
+        "question": "Genellikle süs için kullanılan ortası delikli, renkli küçük tâne"
     }
+
+    
 ]

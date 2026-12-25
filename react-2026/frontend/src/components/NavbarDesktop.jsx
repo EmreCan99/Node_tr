@@ -7,7 +7,7 @@ import LanguageSelector from "./LanguageSelector"
 export default function NavbarDesktop(props) {
     return (
         /* top-Nav-bar */
-        <header className="hidden md:grid relative z-10 
+        <header className="hidden md:grid relative z-40 
                          p-2 px-4  grid-cols-[1fr_auto_1fr] items-center justify-center
                         bg-nav drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-b-[0.5px] border-b-[#e1ddd7]">
             <div />

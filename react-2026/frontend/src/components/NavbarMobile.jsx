@@ -5,7 +5,7 @@ import BurgerMenuButton from './BurgerMenuButton';
 
 export default function NavbarMobile(props) {
     return (
-        <header /* bottom-Nav-bar */ className="md:hidden fixed bottom-0 z-10
+        <header /* bottom-Nav-bar */ className="md:hidden fixed bottom-0 z-40
                         px-7  w-full flex items-center justify-between gap-3
                         bg-nav drop-shadow-[0px_1px_5px] drop-shadow-gray-300 border-t-[0.5px] border-t-[#e1ddd7]">
 
